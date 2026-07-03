@@ -1,6 +1,6 @@
 # Localization Research Dataset Downloader
 
-This repository downloads multilingual localization datasets from the **OPUS KDE4 corpus** using the Hugging Face `datasets` library.
+This repository downloads multilingual localization datasets from the **OPUS KDE4 corpus**.
 
 The datasets are intended for localization research, translation evaluation, and LLM benchmarking.
 
