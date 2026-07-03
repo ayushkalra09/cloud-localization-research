@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+
+# macOS
+.DS_Store
+
+# VSCode
+.vscode/
+
+# Ignore downloaded datasets
+datasets/*
+!datasets/.gitkeep
+
+# Ignore generated outputs
+outputs/*
+!outputs/.gitkeep
