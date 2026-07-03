@@ -38,7 +38,7 @@ Clone the repository
 ```bash
 git clone https://github.com/ayushkalra09/cloud-localization-research.git
 
-cd localization-research
+cd cloud-localization-research
 ```
 
 Create a virtual environment
