@@ -1,2 +1,5 @@
+opusfilter>=2.0.0
+opustools>=1.0.0
+pycld2>=0.41
 requests>=2.32.0
 tqdm>=4.68.0

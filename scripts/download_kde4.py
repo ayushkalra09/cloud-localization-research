@@ -43,34 +43,53 @@ def extract_zip(zip_path: Path, extract_dir: Path):
         zip_ref.extractall(extract_dir)
 
 
+def rename_extracted_files(pair_dir: Path, opus_pair: str, local_pair: str, l1: str, l2: str):
+    """
+    OPUS extracts files named after the alphabetically-sorted pair
+    (e.g. KDE4.de-en.de), but our folder/convention uses src-tgt order
+    (e.g. datasets/en-de/KDE4.en-de.de). Rename to match.
+    """
+    for lang in (l1, l2):
+        old_name = pair_dir / f"KDE4.{opus_pair}.{lang}"
+        new_name = pair_dir / f"KDE4.{local_pair}.{lang}"
+        if old_name.exists() and old_name != new_name:
+            old_name.rename(new_name)
+        elif not old_name.exists():
+            print(f"  [!] Expected extracted file not found: {old_name.name}")
+
+
 def download_pair(src: str, tgt: str):
+    # Sort language codes alphabetically to match OPUS naming convention
+    l1, l2 = sorted([src, tgt])
 
-    pair = f"{src}-{tgt}"
+    # OPUS filename on server
+    opus_pair = f"{l1}-{l2}"
 
-    pair_dir = DATASET_DIR / pair
+    # Your target directory name (e.g., datasets/en-bn)
+    local_pair = f"{src}-{tgt}"
+    pair_dir = DATASET_DIR / local_pair
 
     if pair_dir.exists() and any(pair_dir.iterdir()):
-        print(f"Skipping {pair} (already downloaded)")
+        print(f"Skipping {local_pair} (already downloaded)")
         return
 
     pair_dir.mkdir(exist_ok=True)
+    zip_path = pair_dir / f"{opus_pair}.zip"
+    url = f"{BASE_URL}/{opus_pair}.txt.zip"
 
-    zip_path = pair_dir / f"{pair}.zip"
-
-    url = f"{BASE_URL}/{pair}.txt.zip"
-
-    print(f"\nDownloading {pair}")
-    print(url)
+    print(f"\nDownloading {local_pair} from {url}")
 
     download_file(url, zip_path)
 
     print("Extracting...")
-
     extract_zip(zip_path, pair_dir)
-
     zip_path.unlink()
 
-    print(f"Finished {pair}")
+    # Fix naming mismatch when opus_pair order != local_pair order
+    if opus_pair != local_pair:
+        rename_extracted_files(pair_dir, opus_pair, local_pair, l1, l2)
+
+    print(f"Finished {local_pair}")
 
 
 def main():
