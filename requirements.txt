@@ -1,5 +1,10 @@
 # Parallel Corpus Preprocessing & Filtering Pipeline
 
+# Local Translation & Pipeline Dependencies
+transformers~=4.41.0
+torch>=2.0.0
+sentencepiece~=0.2.0
+
 # Core Filter Framework & NLP Utilities
 opusfilter~=3.3.1
 indic-nlp-library~=0.92
